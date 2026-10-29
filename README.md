@@ -74,7 +74,7 @@ composer install
 composer check
 ```
 
-`composer check` runs the linter, static analysis, the tests with a 100% coverage threshold, mutation testing with a minimum score of 95, and `composer audit`. Coverage and mutation testing need PCOV or Xdebug. Run `composer lint`, `composer analyse`, `composer test` or `composer mutate` on their own while working.
+`composer check` runs the linter, static analysis, the tests with a 100% coverage threshold, and `composer audit`. `composer mutate` runs mutation testing, which CI runs as its own job: every mutant must be caught (a score of 100), and the few that cannot change behaviour are marked `@pest-mutate-ignore` with the reason beside them. Coverage and mutation testing need PCOV or Xdebug. Run `composer lint`, `composer analyse` or `composer test` on their own while working.
 
 ## Licence
 

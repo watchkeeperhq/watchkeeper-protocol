@@ -40,13 +40,12 @@
         "analyse": "phpstan analyse --memory-limit=1G",
         "test": "pest",
         "test:coverage": "pest --coverage --min=100",
-        "mutate": "pest --mutate --everything --covered-only --parallel --min=95",
+        "mutate": "pest --mutate --everything --covered-only --parallel --min=100",
         "audit": "composer audit",
         "check": [
             "@lint",
             "@analyse",
             "@test:coverage",
-            "@mutate",
             "@audit"
         ]
     },

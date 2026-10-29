@@ -99,6 +99,7 @@ class Endpoint
             return '';
         }
 
+        // Equivalent mutant: PHP compares a digits-only string with an int as a number. @pest-mutate-ignore: RemoveIntegerCast
         if (preg_match(self::PORT, $port) !== 1 || (int) $port > self::MAX_PORT) {
             throw InvalidEndpoint::because('port must be 1 to 65535 without leading zeros');
         }
@@ -125,6 +126,7 @@ class Endpoint
 
         $canonical = preg_replace_callback('/%[0-9a-f]{2}/i', fn (array $escape): string => strtoupper($escape[0]), $path);
 
+        // Equivalent mutant: these patterns cannot fail on a string, so neither result is ever null. @pest-mutate-ignore: RemoveStringCast
         return rtrim((string) preg_replace('#/+#', '/', (string) $canonical), '/');
     }
 }

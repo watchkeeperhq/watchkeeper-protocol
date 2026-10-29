@@ -91,6 +91,7 @@ class Verifier
      */
     private function header(array $headers, string $name): string
     {
+        // Equivalent mutant: an absent header fails its own check whatever the default. @pest-mutate-ignore: EmptyStringToNotEmpty
         return $headers[strtolower($name)] ?? '';
     }
 
