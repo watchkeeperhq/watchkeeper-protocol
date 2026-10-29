@@ -1,0 +1,68 @@
+{
+    "reportVersion": 1,
+    "generatedAt": "2026-10-29T09:00:00Z",
+    "agentVersion": "1.0.0",
+    "pushInterval": 3600,
+    "craft": {
+        "version": "5.11.5.1",
+        "edition": "pro",
+        "environment": "production",
+        "maintenanceMode": false
+    },
+    "php": {
+        "version": "8.3.12",
+        "opcacheEnabled": true,
+        "memoryLimit": "512M",
+        "maxExecutionTime": 120
+    },
+    "config": {
+        "devMode": false,
+        "allowAdminChanges": true,
+        "allowUpdates": false,
+        "securityKeySet": true,
+        "sendPoweredByHeader": false
+    },
+    "updates": {
+        "checkSucceeded": true,
+        "total": 1,
+        "criticalAvailable": true,
+        "migrationsPending": false,
+        "packages": [
+            {
+                "type": "cms",
+                "handle": "craft",
+                "packageName": "craftcms/cms",
+                "currentVersion": "5.11.5.1",
+                "latestVersion": "5.11.6",
+                "releasesBehind": 1,
+                "critical": true,
+                "breaking": false,
+                "abandoned": false,
+                "replacement": null,
+                "status": "eligible"
+            }
+        ]
+    },
+    "plugins": [
+        {
+            "handle": "seomatic",
+            "packageName": "nystudio107/craft-seomatic",
+            "version": "5.1.4",
+            "enabled": true,
+            "licenceStatus": "valid"
+        },
+        {
+            "handle": "redactor",
+            "packageName": "craftcms/redactor",
+            "version": "4.0.2",
+            "enabled": true,
+            "licenceStatus": "trial"
+        }
+    ],
+    "health": {
+        "queueTotalJobs": 0,
+        "queueFailedJobs": 0,
+        "deprecationWarnings": 0,
+        "pendingProjectConfigChanges": false
+    }
+}

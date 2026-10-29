@@ -1,0 +1,54 @@
+{
+    "reportVersion": 1,
+    "generatedAt": "2026-10-29T09:00:00Z",
+    "agentVersion": "1.0.0",
+    "pushInterval": 3600,
+    "craft": {
+        "version": "5.11.5.1",
+        "edition": null,
+        "environment": null,
+        "maintenanceMode": null
+    },
+    "php": {
+        "version": null,
+        "opcacheEnabled": null,
+        "memoryLimit": null,
+        "maxExecutionTime": null
+    },
+    "config": {
+        "devMode": null,
+        "allowAdminChanges": null,
+        "allowUpdates": null,
+        "securityKeySet": null,
+        "sendPoweredByHeader": null
+    },
+    "updates": {
+        "checkSucceeded": false,
+        "total": null,
+        "criticalAvailable": null,
+        "migrationsPending": null,
+        "packages": []
+    },
+    "plugins": [
+        {
+            "handle": "seomatic",
+            "packageName": "nystudio107/craft-seomatic",
+            "version": null,
+            "enabled": null,
+            "licenceStatus": null
+        },
+        {
+            "handle": "redactor",
+            "packageName": "craftcms/redactor",
+            "version": "4.0.2",
+            "enabled": true,
+            "licenceStatus": "trial"
+        }
+    ],
+    "health": {
+        "queueTotalJobs": null,
+        "queueFailedJobs": null,
+        "deprecationWarnings": null,
+        "pendingProjectConfigChanges": null
+    }
+}

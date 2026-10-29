@@ -1,0 +1,69 @@
+{
+    "name": "watchkeeperhq/watchkeeper-protocol",
+    "description": "Signed-message protocol and report schema shared by the Watchkeeper agent and dashboard.",
+    "type": "library",
+    "homepage": "https://watchkeeperhq.com",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Watchkeeper",
+            "email": "hello@watchkeeperhq.com",
+            "homepage": "https://watchkeeperhq.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/watchkeeperhq/watchkeeper-protocol/issues",
+        "source": "https://github.com/watchkeeperhq/watchkeeper-protocol"
+    },
+    "require": {
+        "php": "^8.2",
+        "ext-json": "*",
+        "ext-sodium": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "watchkeeperhq\\protocol\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "watchkeeperhq\\protocol\\tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.1.x-dev"
+        }
+    },
+    "scripts": {
+        "lint": "pint --test",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "test": "pest",
+        "test:coverage": "pest --coverage --min=100",
+        "mutate": "pest --mutate --everything --covered-only --parallel --min=95",
+        "audit": "composer audit",
+        "check": [
+            "@lint",
+            "@analyse",
+            "@test:coverage",
+            "@mutate",
+            "@audit"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "platform": {
+            "php": "8.2.0"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "require-dev": {
+        "laravel/pint": "^1.30",
+        "pestphp/pest": "^3.8",
+        "phpstan/phpstan": "^2.3"
+    }
+}

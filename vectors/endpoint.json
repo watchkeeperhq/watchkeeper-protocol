@@ -1,0 +1,300 @@
+{
+    "description": "Canonical endpoint vectors for watchkeeper-protocol v1. Each valid base URL gives the host and path that are signed and the URL the request is sent to. Each invalid base URL must be refused.",
+    "valid": [
+        {
+            "name": "plain",
+            "baseUrl": "https://dashboard.example",
+            "host": "dashboard.example",
+            "path": "/api/v1/reports",
+            "url": "https://dashboard.example/api/v1/reports"
+        },
+        {
+            "name": "root path",
+            "baseUrl": "https://dashboard.example/",
+            "host": "dashboard.example",
+            "path": "/api/v1/reports",
+            "url": "https://dashboard.example/api/v1/reports"
+        },
+        {
+            "name": "default port 443 is dropped",
+            "baseUrl": "https://dashboard.example:443",
+            "host": "dashboard.example",
+            "path": "/api/v1/reports",
+            "url": "https://dashboard.example/api/v1/reports"
+        },
+        {
+            "name": "any other port is kept",
+            "baseUrl": "https://dashboard.example:8443",
+            "host": "dashboard.example:8443",
+            "path": "/api/v1/reports",
+            "url": "https://dashboard.example:8443/api/v1/reports"
+        },
+        {
+            "name": "highest port",
+            "baseUrl": "https://dashboard.example:65535",
+            "host": "dashboard.example:65535",
+            "path": "/api/v1/reports",
+            "url": "https://dashboard.example:65535/api/v1/reports"
+        },
+        {
+            "name": "uppercase scheme and host are lowercased",
+            "baseUrl": "HTTPS://Dashboard.EXAMPLE",
+            "host": "dashboard.example",
+            "path": "/api/v1/reports",
+            "url": "https://dashboard.example/api/v1/reports"
+        },
+        {
+            "name": "base path without trailing slash",
+            "baseUrl": "https://agency.example/watchkeeper",
+            "host": "agency.example",
+            "path": "/watchkeeper/api/v1/reports",
+            "url": "https://agency.example/watchkeeper/api/v1/reports"
+        },
+        {
+            "name": "base path with trailing slash",
+            "baseUrl": "https://agency.example/watchkeeper/",
+            "host": "agency.example",
+            "path": "/watchkeeper/api/v1/reports",
+            "url": "https://agency.example/watchkeeper/api/v1/reports"
+        },
+        {
+            "name": "base path keeps its case and escape hex is uppercased",
+            "baseUrl": "https://agency.example/Watch_Keeper~1/caf%c3%a9/a%20b",
+            "host": "agency.example",
+            "path": "/Watch_Keeper~1/caf%C3%A9/a%20b/api/v1/reports",
+            "url": "https://agency.example/Watch_Keeper~1/caf%C3%A9/a%20b/api/v1/reports"
+        },
+        {
+            "name": "query and fragment are dropped",
+            "baseUrl": "https://dashboard.example:8443/base/?debug=1#top",
+            "host": "dashboard.example:8443",
+            "path": "/base/api/v1/reports",
+            "url": "https://dashboard.example:8443/base/api/v1/reports"
+        },
+        {
+            "name": "punycode host",
+            "baseUrl": "https://xn--bcher-kva.example",
+            "host": "xn--bcher-kva.example",
+            "path": "/api/v1/reports",
+            "url": "https://xn--bcher-kva.example/api/v1/reports"
+        },
+        {
+            "name": "IPv4 address",
+            "baseUrl": "https://192.0.2.10:8443",
+            "host": "192.0.2.10:8443",
+            "path": "/api/v1/reports",
+            "url": "https://192.0.2.10:8443/api/v1/reports"
+        },
+        {
+            "name": "repeated slashes collapse to one",
+            "baseUrl": "https://agency.example//watch///keeper//",
+            "host": "agency.example",
+            "path": "/watch/keeper/api/v1/reports",
+            "url": "https://agency.example/watch/keeper/api/v1/reports"
+        },
+        {
+            "name": "highest dotted quad",
+            "baseUrl": "https://255.255.255.255",
+            "host": "255.255.255.255",
+            "path": "/api/v1/reports",
+            "url": "https://255.255.255.255/api/v1/reports"
+        },
+        {
+            "name": "numeric label before a name",
+            "baseUrl": "https://123.example",
+            "host": "123.example",
+            "path": "/api/v1/reports",
+            "url": "https://123.example/api/v1/reports"
+        }
+    ],
+    "invalid": [
+        {
+            "name": "http scheme",
+            "baseUrl": "http://dashboard.example"
+        },
+        {
+            "name": "no scheme",
+            "baseUrl": "dashboard.example"
+        },
+        {
+            "name": "scheme-relative",
+            "baseUrl": "//dashboard.example"
+        },
+        {
+            "name": "empty",
+            "baseUrl": ""
+        },
+        {
+            "name": "empty host",
+            "baseUrl": "https:///api"
+        },
+        {
+            "name": "trailing dot",
+            "baseUrl": "https://dashboard.example."
+        },
+        {
+            "name": "empty label",
+            "baseUrl": "https://dashboard..example"
+        },
+        {
+            "name": "label starting with a hyphen",
+            "baseUrl": "https://-dashboard.example"
+        },
+        {
+            "name": "label longer than 63 characters",
+            "baseUrl": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example"
+        },
+        {
+            "name": "underscore in host",
+            "baseUrl": "https://dash_board.example"
+        },
+        {
+            "name": "non-ASCII host",
+            "baseUrl": "https://bücher.example"
+        },
+        {
+            "name": "IPv6 literal",
+            "baseUrl": "https://[2001:db8::1]"
+        },
+        {
+            "name": "port 0",
+            "baseUrl": "https://dashboard.example:0"
+        },
+        {
+            "name": "port above 65535",
+            "baseUrl": "https://dashboard.example:65536"
+        },
+        {
+            "name": "port with a leading zero",
+            "baseUrl": "https://dashboard.example:0443"
+        },
+        {
+            "name": "empty port",
+            "baseUrl": "https://dashboard.example:"
+        },
+        {
+            "name": "non-numeric port",
+            "baseUrl": "https://dashboard.example:https"
+        },
+        {
+            "name": "space in path",
+            "baseUrl": "https://dashboard.example/my site"
+        },
+        {
+            "name": "reserved character in path",
+            "baseUrl": "https://dashboard.example/a;b"
+        },
+        {
+            "name": "invalid escape in path",
+            "baseUrl": "https://dashboard.example/%zz"
+        },
+        {
+            "name": "dot segment",
+            "baseUrl": "https://dashboard.example/a/./b"
+        },
+        {
+            "name": "dot-dot segment",
+            "baseUrl": "https://dashboard.example/a/../b"
+        },
+        {
+            "name": "encoded dot-dot segment",
+            "baseUrl": "https://dashboard.example/a/%2E%2e/b"
+        },
+        {
+            "name": "trailing dot segment",
+            "baseUrl": "https://dashboard.example/a/.."
+        },
+        {
+            "name": "control character",
+            "baseUrl": "https://dashboard.example/\u0000"
+        },
+        {
+            "name": "leading whitespace",
+            "baseUrl": " https://dashboard.example"
+        },
+        {
+            "name": "backslash before userinfo",
+            "baseUrl": "https://good.example\\@evil.example/"
+        },
+        {
+            "name": "port-like userinfo",
+            "baseUrl": "https://good.example:443@evil.example"
+        },
+        {
+            "name": "userinfo",
+            "baseUrl": "https://user:secret@dashboard.example"
+        },
+        {
+            "name": "empty userinfo",
+            "baseUrl": "https://@dashboard.example"
+        },
+        {
+            "name": "backslash in path",
+            "baseUrl": "https://dashboard.example/a\\b"
+        },
+        {
+            "name": "escaped slash",
+            "baseUrl": "https://dashboard.example/a%2Fb"
+        },
+        {
+            "name": "escaped slash in lowercase",
+            "baseUrl": "https://dashboard.example/a%2fb"
+        },
+        {
+            "name": "escaped backslash",
+            "baseUrl": "https://dashboard.example/a%5cb"
+        },
+        {
+            "name": "escaped NUL",
+            "baseUrl": "https://dashboard.example/a%00b"
+        },
+        {
+            "name": "escaped letter",
+            "baseUrl": "https://dashboard.example/%41dmin"
+        },
+        {
+            "name": "escaped tilde",
+            "baseUrl": "https://dashboard.example/%7euser"
+        },
+        {
+            "name": "escaped digit",
+            "baseUrl": "https://dashboard.example/v%31"
+        },
+        {
+            "name": "escaped single dot",
+            "baseUrl": "https://dashboard.example/%2E/b"
+        },
+        {
+            "name": "short numeric IPv4",
+            "baseUrl": "https://127.1"
+        },
+        {
+            "name": "hex IPv4",
+            "baseUrl": "https://0x7f.0.0.1"
+        },
+        {
+            "name": "single number IPv4",
+            "baseUrl": "https://4294967295"
+        },
+        {
+            "name": "octal-looking IPv4",
+            "baseUrl": "https://192.168.01.1"
+        },
+        {
+            "name": "IPv4 octet above 255",
+            "baseUrl": "https://256.0.0.1"
+        },
+        {
+            "name": "five numeric labels",
+            "baseUrl": "https://1.2.3.4.5"
+        },
+        {
+            "name": "hex last label",
+            "baseUrl": "https://example.0x10"
+        },
+        {
+            "name": "two ports",
+            "baseUrl": "https://dashboard.example:8443:1"
+        }
+    ]
+}
