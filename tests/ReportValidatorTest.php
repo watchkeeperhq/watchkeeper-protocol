@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use watchkeeperhq\protocol\Envelope\RejectedRequest;
-use watchkeeperhq\protocol\Envelope\RejectionReason;
-use watchkeeperhq\protocol\Schema\Edition;
-use watchkeeperhq\protocol\Schema\ReportValidator;
-use watchkeeperhq\protocol\Schema\UpdateStatus;
+use watchkeeperhq\protocol\envelope\RejectedRequest;
+use watchkeeperhq\protocol\envelope\RejectionReason;
+use watchkeeperhq\protocol\schema\Edition;
+use watchkeeperhq\protocol\schema\ReportValidator;
+use watchkeeperhq\protocol\schema\UpdateStatus;
 use watchkeeperhq\protocol\tests\Support\Reports;
 use watchkeeperhq\protocol\tests\Support\Rig;
 

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use watchkeeperhq\protocol\Envelope\Base64Url;
-use watchkeeperhq\protocol\Envelope\RandomRequestIdGenerator;
-use watchkeeperhq\protocol\Keys\KeyId;
-use watchkeeperhq\protocol\Keys\KeyPair;
-use watchkeeperhq\protocol\Keys\SignatureAlgorithm;
-use watchkeeperhq\protocol\Keys\SiteKey;
+use watchkeeperhq\protocol\envelope\Base64Url;
+use watchkeeperhq\protocol\envelope\RandomRequestIdGenerator;
+use watchkeeperhq\protocol\keys\KeyId;
+use watchkeeperhq\protocol\keys\KeyPair;
+use watchkeeperhq\protocol\keys\SignatureAlgorithm;
+use watchkeeperhq\protocol\keys\SiteKey;
 use watchkeeperhq\protocol\tests\Support\Vectors;
 
 it('derives the key id from the first 16 bytes of the SHA-256 of the public key', function() {

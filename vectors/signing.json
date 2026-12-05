@@ -188,7 +188,7 @@
             "method": "POST",
             "host": "dashboard.example",
             "path": "/api/v1/reports",
-            "body": "{\"site\":\"Zürich ✓\"}",
+            "body": "{\"site\":\"Z\u00fcrich \u2713\"}",
             "signedString": "watchkeeper-v1-request\nPOST\ndashboard.example\n/api/v1/reports\n1800000000\nFIsJXVDvoNmQvOAsd8tWCg\ndf1eb53f54b49185d2c4f70933638e181138cf2337a22750670c249514ca3d7f",
             "headers": {
                 "Watchkeeper-Version": "1",
@@ -841,6 +841,70 @@
                 "Watchkeeper-Signature": "7nV9iRsjg4D279bS2w99cWXeIyIyOFzE6aU-1x2V6P7Q3kCH1_rmoiLYg-SQHJyVUYGTx_qx9ssI0CI76NrIDQ"
             },
             "reason": "timestamp_skew"
+        },
+        {
+            "name": "timestamp longer than 16 digits",
+            "now": 1800000000,
+            "method": "POST",
+            "host": "dashboard.example",
+            "path": "/api/v1/reports",
+            "body": "{\"reportVersion\":1}",
+            "headers": {
+                "Watchkeeper-Version": "1",
+                "Watchkeeper-Key-Id": "LlSGXeF_TbwKbCPnIfyKhg",
+                "Watchkeeper-Timestamp": "10000000000000000",
+                "Watchkeeper-Request-Id": "AAAAAAAAAAAAAAAAAAAAMQ",
+                "Watchkeeper-Signature": "5a_XmANJcBd4Sr5Fd8jmsQ39P2_STxvlYxrVe3hlu9sVUNeKGqWjA67BZNZk6kfNf5O1A6idZlafXMWqfS-lCg"
+            },
+            "reason": "bad_signature"
+        },
+        {
+            "name": "non-canonical signature (non-zero trailing bits)",
+            "now": 1800000000,
+            "method": "POST",
+            "host": "dashboard.example",
+            "path": "/api/v1/reports",
+            "body": "{\"reportVersion\":1}",
+            "headers": {
+                "Watchkeeper-Version": "1",
+                "Watchkeeper-Key-Id": "LlSGXeF_TbwKbCPnIfyKhg",
+                "Watchkeeper-Timestamp": "1800000000",
+                "Watchkeeper-Request-Id": "AAAAAAAAAAAAAAAAAAAAMQ",
+                "Watchkeeper-Signature": "5a_XmANJcBd4Sr5Fd8jmsQ39P2_STxvlYxrVe3hlu9sVUNeKGqWjA67BZNZk6kfNf5O1A6idZlafXMWqfS-lCh"
+            },
+            "reason": "bad_signature"
+        },
+        {
+            "name": "non-canonical request ID (non-zero trailing bits)",
+            "now": 1800000000,
+            "method": "POST",
+            "host": "dashboard.example",
+            "path": "/api/v1/reports",
+            "body": "{\"reportVersion\":1}",
+            "headers": {
+                "Watchkeeper-Version": "1",
+                "Watchkeeper-Key-Id": "LlSGXeF_TbwKbCPnIfyKhg",
+                "Watchkeeper-Timestamp": "1800000000",
+                "Watchkeeper-Request-Id": "AAAAAAAAAAAAAAAAAAAAMR",
+                "Watchkeeper-Signature": "5a_XmANJcBd4Sr5Fd8jmsQ39P2_STxvlYxrVe3hlu9sVUNeKGqWjA67BZNZk6kfNf5O1A6idZlafXMWqfS-lCg"
+            },
+            "reason": "bad_signature"
+        },
+        {
+            "name": "non-canonical key id (non-zero trailing bits)",
+            "now": 1800000000,
+            "method": "POST",
+            "host": "dashboard.example",
+            "path": "/api/v1/reports",
+            "body": "{\"reportVersion\":1}",
+            "headers": {
+                "Watchkeeper-Version": "1",
+                "Watchkeeper-Key-Id": "LlSGXeF_TbwKbCPnIfyKhh",
+                "Watchkeeper-Timestamp": "1800000000",
+                "Watchkeeper-Request-Id": "AAAAAAAAAAAAAAAAAAAAMQ",
+                "Watchkeeper-Signature": "5a_XmANJcBd4Sr5Fd8jmsQ39P2_STxvlYxrVe3hlu9sVUNeKGqWjA67BZNZk6kfNf5O1A6idZlafXMWqfS-lCg"
+            },
+            "reason": "unknown_key"
         }
     ],
     "checkOrder": [

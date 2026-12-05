@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use watchkeeperhq\protocol\Schema\ReportValidator;
+use watchkeeperhq\protocol\schema\ReportValidator;
 use watchkeeperhq\protocol\tests\Support\Reports;
 
 const NEVER_SENT_KEYS = [

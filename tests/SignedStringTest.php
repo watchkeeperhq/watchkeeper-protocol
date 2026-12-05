@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use watchkeeperhq\protocol\Envelope\SignedString;
+use watchkeeperhq\protocol\envelope\SignedString;
 
 it('builds the signed string byte for byte', function() {
     $string = SignedString::build('post', 'Dashboard.Example:8443', '/api/v1/reports?x=1', 1800000000, 'bm9uY2U', 'body');

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use watchkeeperhq\protocol\Envelope\Base64Url;
-use watchkeeperhq\protocol\Keys\KeyPair;
-use watchkeeperhq\protocol\Keys\SignatureAlgorithm;
-use watchkeeperhq\protocol\Keys\SiteKey;
+use watchkeeperhq\protocol\envelope\Base64Url;
+use watchkeeperhq\protocol\keys\KeyPair;
+use watchkeeperhq\protocol\keys\SignatureAlgorithm;
+use watchkeeperhq\protocol\keys\SiteKey;
 use watchkeeperhq\protocol\ProtocolVersion;
 
 it('offers only Ed25519 under envelope version 1', function() {

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use watchkeeperhq\protocol\Envelope\Endpoint;
-use watchkeeperhq\protocol\Envelope\InvalidEndpoint;
-use watchkeeperhq\protocol\Envelope\Transport;
+use watchkeeperhq\protocol\envelope\Endpoint;
+use watchkeeperhq\protocol\envelope\InvalidEndpoint;
+use watchkeeperhq\protocol\envelope\Transport;
 
 /**
  * @param list<string> $fields

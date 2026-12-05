@@ -14,18 +14,26 @@ composer require watchkeeperhq/watchkeeper-protocol
 
 Requires PHP 8.2 or later with `ext-json` and `ext-sodium`. There is no framework dependency and no configuration.
 
-Until the first release is published, install it from the GitHub repository, with a GitHub token that can read it:
+Until the package is listed on Packagist, add the GitHub repository first, with a GitHub token that can read it:
 
 ```sh
 composer config repositories.watchkeeper-protocol vcs https://github.com/watchkeeperhq/watchkeeper-protocol.git
-composer require "watchkeeperhq/watchkeeper-protocol:^0.1@dev"
+composer require "watchkeeperhq/watchkeeper-protocol:^1.0"
 ```
 
-The `main` branch is aliased as `0.1.x-dev`.
+The package follows semantic versioning; consumers require `^1`. The `main` branch is aliased as `1.x-dev`.
 
 ## Sending a report
 
 ```php
+$report = (new ReportBuilder($generatedAt, $agentVersion, $pushInterval))
+    ->craftVersion('5.12.4')
+    ->plugins([PluginBuilder::for('seomatic')->version('5.1.25')->build()])
+    // one setter per report field; anything not set is null
+    ->build();
+$body = json_encode($report->toArray(), JSON_THROW_ON_ERROR);
+(new ReportValidator())->validate($body, $clock->now()->getTimestamp());  // check before sending
+
 $endpoint = Endpoint::fromBaseUrl($dashboardUrl);  // throws InvalidEndpoint
 $keyPair = KeyPair::fromSecretKey($secretKeyBase64Url);
 $headers = (new Signer($keyPair, $clock, new RandomRequestIdGenerator()))
@@ -34,6 +42,8 @@ $headers = (new Signer($keyPair, $clock, new RandomRequestIdGenerator()))
 // POST $body to $endpoint->url() with $headers and Content-Type: Transport::CONTENT_TYPE.
 // Success is Transport::ACCEPTED_STATUS (202); read nothing else from the response.
 ```
+
+Build reports only with `schema\ReportBuilder`, `schema\PluginBuilder` and `schema\UpdatePackageBuilder`. Their method names are the public API: a new report field arrives as a new setter, so existing calls keep working. The value objects a report is made of (`ValidatedReport`, `CraftInfo`, `PluginInfo` and the rest) are for reading through their properties; their constructors are internal and may change in any release.
 
 `KeyPair::generate()` creates a new key pair. A `KeyPair` never reveals its secret key through debug output, `var_export`, array casts or JSON, and refuses to be serialised or cloned.
 
@@ -55,17 +65,16 @@ Reject bodies over `Transport::MAX_BODY_BYTES` before verifying. Both calls thro
 
 ## Contracts
 
-The consumer implements three interfaces in `Contracts`:
+The consumer supplies a PSR-20 clock (`Psr\Clock\ClockInterface`) and implements two interfaces in `contracts`:
 
-- `Clock::now(): int` returns Unix time in seconds.
-- `SiteKeyLookup::find(KeyId): ?SiteKey` returns the site's public key, whether it is revoked and its `Keys\SignatureAlgorithm`, or null if the key id is unknown. Store the algorithm with each key and return it from storage; never take it from the request.
+- `SiteKeyLookup::find(KeyId): ?SiteKey` returns the site's public key, whether it is revoked and its `keys\SignatureAlgorithm`, or null if the key id is unknown. Store the algorithm with each key and return it from storage; never take it from the request.
 - `RequestIdStore::remember(KeyId, string $requestId, int $ttlSeconds): bool` atomically records the request ID for the key id and returns false if it is already recorded. An entry must count as present until strictly after its time-to-live; use storage with a unique constraint, never an evicting cache.
 
-`RequestIdGenerator` is also an interface; `Envelope\RandomRequestIdGenerator` is the production implementation.
+`RequestIdGenerator` is also an interface; `envelope\RandomRequestIdGenerator` is the production implementation.
 
 ## Protocol facts
 
-`Envelope\Transport`, `Envelope\Timing`, `Envelope\Headers`, `Schema\Patterns`, `Schema\Limits` and `ProtocolVersion` hold every protocol value as a public constant. `Patterns::matches($value, $pattern)` applies a pattern together with the string length limit. Shared Craft 5 reports for tests live in `fixtures/craft5/`. Classes marked `@internal` are not part of the public API.
+`envelope\Transport`, `envelope\Timing`, `envelope\Headers`, `schema\Patterns`, `schema\Limits` and `ProtocolVersion` hold every protocol value as a public constant. `Patterns::matches($value, $pattern)` applies a pattern together with the string length limit. Shared Craft 5 reports for tests live in `fixtures/craft5/`. Classes marked `@internal` are not part of the public API.
 
 ## Development
 

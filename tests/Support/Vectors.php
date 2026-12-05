@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace watchkeeperhq\protocol\tests\Support;
 
 use RuntimeException;
-use watchkeeperhq\protocol\Envelope\Base64Url;
-use watchkeeperhq\protocol\Envelope\Verifier;
-use watchkeeperhq\protocol\Keys\KeyId;
-use watchkeeperhq\protocol\Keys\SignatureAlgorithm;
-use watchkeeperhq\protocol\Keys\SiteKey;
+use watchkeeperhq\protocol\envelope\Base64Url;
+use watchkeeperhq\protocol\envelope\Verifier;
+use watchkeeperhq\protocol\keys\KeyId;
+use watchkeeperhq\protocol\keys\SignatureAlgorithm;
+use watchkeeperhq\protocol\keys\SiteKey;
 
 class Vectors
 {

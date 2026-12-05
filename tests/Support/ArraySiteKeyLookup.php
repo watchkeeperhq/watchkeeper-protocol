@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace watchkeeperhq\protocol\tests\Support;
 
-use watchkeeperhq\protocol\Contracts\SiteKeyLookup;
-use watchkeeperhq\protocol\Keys\KeyId;
-use watchkeeperhq\protocol\Keys\SiteKey;
+use watchkeeperhq\protocol\contracts\SiteKeyLookup;
+use watchkeeperhq\protocol\keys\KeyId;
+use watchkeeperhq\protocol\keys\SiteKey;
 
 class ArraySiteKeyLookup implements SiteKeyLookup
 {

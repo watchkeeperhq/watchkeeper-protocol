@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use watchkeeperhq\protocol\Envelope\RejectedRequest;
-use watchkeeperhq\protocol\Envelope\RejectionReason;
-use watchkeeperhq\protocol\Schema\Edition;
-use watchkeeperhq\protocol\Schema\FieldReader;
+use watchkeeperhq\protocol\envelope\RejectedRequest;
+use watchkeeperhq\protocol\envelope\RejectionReason;
+use watchkeeperhq\protocol\schema\Edition;
+use watchkeeperhq\protocol\schema\FieldReader;
 
 function fieldRejection(Closure $read): ?RejectionReason
 {

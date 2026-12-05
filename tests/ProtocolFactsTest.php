@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use watchkeeperhq\protocol\Envelope\RejectedRequest;
-use watchkeeperhq\protocol\Envelope\RejectionReason;
-use watchkeeperhq\protocol\Envelope\Timing;
-use watchkeeperhq\protocol\Envelope\Transport;
-use watchkeeperhq\protocol\Schema\Limits;
-use watchkeeperhq\protocol\Schema\Patterns;
+use watchkeeperhq\protocol\envelope\RejectedRequest;
+use watchkeeperhq\protocol\envelope\RejectionReason;
+use watchkeeperhq\protocol\envelope\Timing;
+use watchkeeperhq\protocol\envelope\Transport;
+use watchkeeperhq\protocol\schema\Limits;
+use watchkeeperhq\protocol\schema\Patterns;
 
 it('publishes the transport facts', function() {
     expect([

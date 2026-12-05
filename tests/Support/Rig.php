@@ -6,14 +6,14 @@ namespace watchkeeperhq\protocol\tests\Support;
 
 use Closure;
 use RuntimeException;
-use watchkeeperhq\protocol\Envelope\RejectedRequest;
-use watchkeeperhq\protocol\Envelope\RejectionReason;
-use watchkeeperhq\protocol\Envelope\Signer;
-use watchkeeperhq\protocol\Envelope\VerifiedRequest;
-use watchkeeperhq\protocol\Envelope\Verifier;
-use watchkeeperhq\protocol\Keys\KeyPair;
-use watchkeeperhq\protocol\Keys\SignatureAlgorithm;
-use watchkeeperhq\protocol\Keys\SiteKey;
+use watchkeeperhq\protocol\envelope\RejectedRequest;
+use watchkeeperhq\protocol\envelope\RejectionReason;
+use watchkeeperhq\protocol\envelope\Signer;
+use watchkeeperhq\protocol\envelope\VerifiedRequest;
+use watchkeeperhq\protocol\envelope\Verifier;
+use watchkeeperhq\protocol\keys\KeyPair;
+use watchkeeperhq\protocol\keys\SignatureAlgorithm;
+use watchkeeperhq\protocol\keys\SiteKey;
 
 class Rig
 {

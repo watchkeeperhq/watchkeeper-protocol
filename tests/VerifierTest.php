@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
-use watchkeeperhq\protocol\Envelope\Base64Url;
-use watchkeeperhq\protocol\Envelope\Headers;
-use watchkeeperhq\protocol\Envelope\RejectedRequest;
-use watchkeeperhq\protocol\Envelope\RejectionReason;
-use watchkeeperhq\protocol\Envelope\SignedString;
-use watchkeeperhq\protocol\Envelope\Signer;
-use watchkeeperhq\protocol\Keys\KeyPair;
+use watchkeeperhq\protocol\envelope\Base64Url;
+use watchkeeperhq\protocol\envelope\Headers;
+use watchkeeperhq\protocol\envelope\RejectedRequest;
+use watchkeeperhq\protocol\envelope\RejectionReason;
+use watchkeeperhq\protocol\envelope\SignedString;
+use watchkeeperhq\protocol\envelope\Signer;
+use watchkeeperhq\protocol\envelope\Transport;
+use watchkeeperhq\protocol\keys\KeyPair;
 use watchkeeperhq\protocol\tests\Support\FixedClock;
 use watchkeeperhq\protocol\tests\Support\InMemoryRequestIdStore;
 use watchkeeperhq\protocol\tests\Support\Rig;
@@ -331,4 +332,24 @@ it('ignores headers outside the protocol, including numeric names', function() {
     $headers = [...$rig->signed(), 'Content-Type' => 'application/json', 7 => 'x'];
 
     expect($rig->verify($headers)->timestamp)->toBe(Rig::NOW);
+});
+
+it('refuses to sign when the clock is before 1970, and signs at exactly 0', function() {
+    $rig = new Rig();
+    $before = new Signer($rig->pair, new FixedClock(-1), new SequenceRequestIdGenerator([str_repeat('a', 16)]));
+    $epoch = new Signer($rig->pair, new FixedClock(0), new SequenceRequestIdGenerator([str_repeat('a', 16)]));
+
+    expect(fn () => $before->sign('POST', 'dashboard.example', '/api/v1/reports', ''))
+        ->toThrow(InvalidArgumentException::class, 'The clock is set before 1970, so no receiver would accept the timestamp.')
+        ->and($epoch->sign('POST', 'dashboard.example', '/api/v1/reports', '')[Headers::TIMESTAMP])->toBe('0')
+    ;
+});
+
+it('refuses a body over the cap itself, before reading any header, and accepts one at the cap', function() {
+    $rig = new Rig();
+    $atCap = str_repeat('a', Transport::MAX_BODY_BYTES);
+
+    expect(Rig::rejectionOf(fn () => $rig->verify(['not' => ['a', 'string']], $atCap . 'a')))->toBe(RejectionReason::BodyTooLarge)
+        ->and($rig->verify($rig->signed($atCap), $atCap)->keyId->value)->toBe($rig->pair->keyId()->value)
+    ;
 });

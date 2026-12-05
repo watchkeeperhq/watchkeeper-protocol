@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace watchkeeperhq\protocol\tests\Support;
 
-use watchkeeperhq\protocol\Contracts\RequestIdStore;
-use watchkeeperhq\protocol\Keys\KeyId;
+use watchkeeperhq\protocol\contracts\RequestIdStore;
+use watchkeeperhq\protocol\keys\KeyId;
 
 class InMemoryRequestIdStore implements RequestIdStore
 {
