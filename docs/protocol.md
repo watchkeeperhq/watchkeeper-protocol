@@ -22,6 +22,14 @@ Each site has an Ed25519 key pair. The secret key is exchanged as the 64-byte li
 
 The key id is the first 16 bytes of `SHA-256(public key)`, encoded as base64url. It is 22 characters long.
 
+### Algorithms and versions
+
+These rules keep a later change of signature algorithm, for example to a post-quantum one, additive rather than a flag day. They change nothing on the wire for version 1.
+
+1. **The algorithm belongs to the key, not the request.** A receiver stores the algorithm with each public key (`ed25519` for every version 1 key, `Keys\SignatureAlgorithm`) and verifies with the algorithm stored for the key id. No header names an algorithm, and a receiver must never choose one from anything the sender controls, so a sender cannot downgrade the check.
+2. **Envelope version 1 means Ed25519 only.** A new signature algorithm arrives only with a new envelope version, and a receiver accepts a key only under an envelope version that allows that key's algorithm.
+3. **A header-carried signature stays at or under 6144 base64url characters** (`Keys\SignatureAlgorithm::MAX_SIGNATURE_HEADER_CHARACTERS`), so it fits within the common 8 KiB request header limit of web servers and proxies. A scheme with larger signatures cannot use the `Watchkeeper-Signature` header as specified here.
+
 Base64url everywhere in this protocol is the URL-safe alphabet of RFC 4648 section 5, without padding. A receiver accepts a value only if decoding and re-encoding it gives the same string, so padded, non-canonical or wrong-alphabet values are rejected.
 
 ## Headers

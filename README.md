@@ -58,7 +58,7 @@ Reject bodies over `Transport::MAX_BODY_BYTES` before verifying. Both calls thro
 The consumer implements three interfaces in `Contracts`:
 
 - `Clock::now(): int` returns Unix time in seconds.
-- `SiteKeyLookup::find(KeyId): ?SiteKey` returns the site's public key and whether it is revoked, or null if the key id is unknown.
+- `SiteKeyLookup::find(KeyId): ?SiteKey` returns the site's public key, whether it is revoked and its `Keys\SignatureAlgorithm`, or null if the key id is unknown. Store the algorithm with each key and return it from storage; never take it from the request.
 - `RequestIdStore::remember(KeyId, string $requestId, int $ttlSeconds): bool` atomically records the request ID for the key id and returns false if it is already recorded. An entry must count as present until strictly after its time-to-live; use storage with a unique constraint, never an evicting cache.
 
 `RequestIdGenerator` is also an interface; `Envelope\RandomRequestIdGenerator` is the production implementation.

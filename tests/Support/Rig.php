@@ -12,6 +12,7 @@ use watchkeeperhq\protocol\Envelope\Signer;
 use watchkeeperhq\protocol\Envelope\VerifiedRequest;
 use watchkeeperhq\protocol\Envelope\Verifier;
 use watchkeeperhq\protocol\Keys\KeyPair;
+use watchkeeperhq\protocol\Keys\SignatureAlgorithm;
 use watchkeeperhq\protocol\Keys\SiteKey;
 
 class Rig
@@ -34,7 +35,7 @@ class Rig
         $this->clock = new FixedClock(self::NOW);
         $this->store = new InMemoryRequestIdStore();
         $this->verifier = new Verifier(
-            (new ArraySiteKeyLookup())->add($this->pair->keyId(), new SiteKey($this->pair->publicKey(), $revoked)),
+            (new ArraySiteKeyLookup())->add($this->pair->keyId(), new SiteKey($this->pair->publicKey(), $revoked, SignatureAlgorithm::Ed25519)),
             $this->store,
             $this->clock,
         );

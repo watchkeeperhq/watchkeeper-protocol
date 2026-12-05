@@ -14,9 +14,10 @@ class SiteKey
     public function __construct(
         string $publicKey,
         public readonly bool $revoked,
+        public readonly SignatureAlgorithm $algorithm,
     ) {
-        if (strlen($publicKey) !== SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES) {
-            throw new InvalidArgumentException('Public key must be 32 bytes.');
+        if (strlen($publicKey) !== $algorithm->publicKeyBytes()) {
+            throw new InvalidArgumentException("Public key must be {$algorithm->publicKeyBytes()} bytes.");
         }
 
         $this->publicKey = $publicKey;

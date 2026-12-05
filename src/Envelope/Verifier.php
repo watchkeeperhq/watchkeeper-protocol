@@ -43,7 +43,7 @@ class Verifier
         if ($rawRequestId === null
             || strlen($rawRequestId) !== RequestIdGenerator::LENGTH
             || $signature === null
-            || strlen($signature) !== SODIUM_CRYPTO_SIGN_BYTES
+            || strlen($signature) !== $siteKey->algorithm->signatureBytes()
         ) {
             throw new RejectedRequest(RejectionReason::BadSignature);
         }
@@ -54,7 +54,7 @@ class Verifier
             throw new RejectedRequest(RejectionReason::BadSignature);
         }
 
-        if (! sodium_crypto_sign_verify_detached($signature, $signedString, $siteKey->publicKey)) {
+        if (! $siteKey->algorithm->verify($signature, $signedString, $siteKey->publicKey)) {
             throw new RejectedRequest(RejectionReason::BadSignature);
         }
 

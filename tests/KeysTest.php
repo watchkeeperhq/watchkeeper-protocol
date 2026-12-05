@@ -6,6 +6,7 @@ use watchkeeperhq\protocol\Envelope\Base64Url;
 use watchkeeperhq\protocol\Envelope\RandomRequestIdGenerator;
 use watchkeeperhq\protocol\Keys\KeyId;
 use watchkeeperhq\protocol\Keys\KeyPair;
+use watchkeeperhq\protocol\Keys\SignatureAlgorithm;
 use watchkeeperhq\protocol\Keys\SiteKey;
 use watchkeeperhq\protocol\tests\Support\Vectors;
 
@@ -43,7 +44,7 @@ it('rejects malformed key material', function(Closure $make) {
     'inconsistent public half' => [fn () => KeyPair::fromSecretKey(
         Base64Url::encode(substr((string) Base64Url::decode(KeyPair::generate()->secretKeyBase64Url()), 0, 32) . str_repeat('a', 32)),
     )],
-    'short public key' => [fn () => new SiteKey('short', false)],
+    'short public key' => [fn () => new SiteKey('short', false, SignatureAlgorithm::Ed25519)],
     'short key id' => [fn () => KeyId::fromString(Base64Url::encode('short'))],
     'invalid key id' => [fn () => KeyId::fromString('***')],
 ]);

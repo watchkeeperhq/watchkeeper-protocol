@@ -8,6 +8,7 @@ use RuntimeException;
 use watchkeeperhq\protocol\Envelope\Base64Url;
 use watchkeeperhq\protocol\Envelope\Verifier;
 use watchkeeperhq\protocol\Keys\KeyId;
+use watchkeeperhq\protocol\Keys\SignatureAlgorithm;
 use watchkeeperhq\protocol\Keys\SiteKey;
 
 class Vectors
@@ -63,7 +64,7 @@ class Vectors
     {
         $lookup = (new ArraySiteKeyLookup())->add(
             KeyId::fromString($this->keyId),
-            new SiteKey($this->publicKeyBytes(), $case->keyRevoked),
+            new SiteKey($this->publicKeyBytes(), $case->keyRevoked, SignatureAlgorithm::Ed25519),
         );
 
         return new Verifier($lookup, $store ?? new InMemoryRequestIdStore(), $clock ?? new FixedClock($case->now));
